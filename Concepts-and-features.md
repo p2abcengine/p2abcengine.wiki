@@ -4,7 +4,7 @@
 The figure below gives an overview of the entities involved in Privacy-ABC systems and the interactions between them.
 These entities are *users*, *issuers*, *verifiers*, *inspectors* and *revocation authorities*.
 
-[[File:Entities.jpg]]
+[[https://raw.github.com/p2abcengine/p2abcengine/master/Documentation/Figures/Entities-3.jpg]]
 
  * The *user* is at the center of the picture, collecting credentials from various issuers and controlling which information from which credentials she presents to which verifiers. 
 
