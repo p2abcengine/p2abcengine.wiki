@@ -1,5 +1,5 @@
-# Integrating the ABCE
-The ABCE provide integration points for user, issuer, verifer, inspector, and revocation authority. The integration is designed to be as simple as possible, but as any ABCE setup requires at least three entities (user, issuer, and verifier) attention must be paid to the details of the instructions.
+# Integrating the ABC-Engine
+The ABC-Engine (ABCE) provide integration points for user, issuer, verifer, inspector, and revocation authority. The integration is designed to be as simple as possible, but as any ABCE setup requires at least three entities (user, issuer, and verifier) attention must be paid to the details of the instructions.
 
 
 
