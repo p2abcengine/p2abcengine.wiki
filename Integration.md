@@ -1,1 +1,118 @@
-# Integration of the ABCE
+# Integrating the ABCE
+
+##Issuer
+
+1. Generate IssuanceParameters with 'IssuerSetupTool' before starting service
+
+2. Initialize the IssuanceHelper
+  
+    IssuanceHelper.isInit()
+
+3. Initialize IssuanceHelper
+
+    IssuanceHelper.initInstance(CryptoEngine.BRIDGED, issuerParamsPrefix, fileStoragePrefix,
+            SAP_CHILD, ....);
+
+   Where:
+   * CryptoEngine.BRIDGED is identifyin the crypto engine to use [BRIDGED, UPROVE, IDEMIX]
+   * issuerParamsPrefix and fileStoragePrefix are strings containing the relative path prefix to identify locations where the issuer parameters and generated files are stored. 
+   * SAP_CHILD is a SpecAndPolicy containing a uniques id, the relative paths to the credential specification, and the relative paths to the issuance policy
+
+4. Start issuance with initialize issuance
+
+    IssuanceMessage im_with_policy = issuanceHelper.initIssuance(engine, specAndPolicyId, attributeValueMap);
+
+   Where:
+   * engine is a reference to the engine
+   * specAndPolicyId is the unique id of the SpecAndPolicy object
+   * attributeValueMap contains a reference to a map of the attribute names and their value. This is issuer know attributes
+
+
+5. Run a sequence of issuance steps until done (checked on the user side by looking at the cd field of the IssuMsgOrCredDesc class. If the field is not null then we are done).
+
+   IssuanceMessageAndBoolean response = issuanceHelper.issueStep(engine, issuanceMessage);
+   - engine is a reference to the engine
+   - issuanceMessage is the message received from the user as reponce to either initIssuance or issueStep.
+
+
+
+##Verifier
+
+1. Initialize the VerificationHelper
+
+   VerificationHelper.initInstance(CryptoEngine.BRIDGED, .issuer_params_resource_list,
+          cred_spec_resource_list, inspector_public_key_resource_list, fileStoragePrefix, presentationPoliciesResouces);
+
+   Where:
+   * issuer_params_resource_list is an array of relative path strings to the issuer parameters binary files 
+   * cred_spec_resource_list is an array of relative path strings to the credential specification files
+   * inspector_public_key_resource_list is an array of relative path strings to the inspector public keys binary files
+   *  fileStoragePrefix is a string containing the relative path prefix to identify locations where the issuer parameters and generated files are stored. 
+   * presentationPoliciesResouces is an array of relative path strings to the presentation policies used by the verifier
+
+2. Present a presentation policy
+
+   1. Create a nounce to prevent users to reuse old presentation tokens
+    
+      nonce = verificationHelper.generateNonce();
+    
+   2. Add nounce to presentation policy
+
+      PresentationPolicyAlternatives ppa = verificationHelper.createPresentationPolicy(policyId, nonce, applicationData);
+
+      Where:
+      * policyId is a unique id used to identify the policy
+      * nonce is the nonce generated in step 1
+      * applicationData is application specific data which should be added to the presentation policy
+
+   3. Send the presentation policy to the user
+
+3. Verify the presentation token against the presentation policy. This also verifies that the nounce in the presentation token matches the nounce in the presentation policy.
+
+   verificationHelper.verifyToken(presentationPolicyAlternatives, presentationToken);
+
+   Where:
+   * presentationPolicyAlternatives is the presentation policy
+   * presentationToken is the presentation token recieved from the user
+
+4. Verify that all pseudonyms in the presentation token are know by the application, if needed.
+
+
+##User
+
+We suggest you use the user-service included in the project as a start, and then modify it when needed. It should allow you to test integration of the issuer, verifier, and revocation authority.
+
+See: service-user
+
+
+
+##Revocation Authority
+
+TODO
+
+##Inspector
+
+1. Initialize the InspectorHelper
+
+   inspectorHelper.initInstance(inspectorStoragePrefix, inspectorResourcePrefix, systemParameterResource, inspector_public_key_uids, inspection_cred_spec_resource_list);
+
+   Where:
+   * inspectorStoragePrefix 
+   * inspectorResourcePrefix
+   * systemParameterResource
+   * inspector_public_key_uids 
+   * inspection_cred_spec_resource_list
+
+2. Inspect the inspectable attributes in the presentation token:
+
+   List<Attribute> atts = inspectorHelper.inspect(presentationToken.getValue());
+
+   Where:
+   * presentationToken contains a reference to the presentation token
+
+3. Recover the value from its BigInteger representation:
+    
+   for(Attribute a : atts) {
+      MyAttributeValue value = MyAttributeEncodingFactory.recoverValueFromBigInteger(a.getAttributeDescription().getEncoding(), (BigInteger) a.getAttributeValue(), null);
+    }
+
