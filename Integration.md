@@ -112,7 +112,6 @@ TODO
 
 3. Recover the value from its BigInteger representation:
     
-   for(Attribute a : atts) {
-      MyAttributeValue value = MyAttributeEncodingFactory.recoverValueFromBigInteger(a.getAttributeDescription().getEncoding(), (BigInteger) a.getAttributeValue(), null);
-    }
-
+   ```for(Attribute a : atts) {
+      MyAttributeValue value = MyAttributeEncodingFactory.recoverValueFromBigInteger(a.getAttributeDescription().getEncoding(),  (BigInteger) a.getAttributeValue(), null);
+   }```
