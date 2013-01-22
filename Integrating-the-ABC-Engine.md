@@ -68,24 +68,19 @@ In the following we describe how to integrate each entity in an existing applica
 
 2. Present a presentation policy
 
-   1. Create a nounce to prevent users to reuse old presentation tokens
-
-   ```    
-       nonce = verificationHelper.generateNonce();
-   ```
-
-   2. Add nounce to presentation policy
-
-   ```
-       PresentationPolicyAlternatives ppa = verificationHelper.createPresentationPolicy(policyId, nonce, applicationData);
-   ```
-
-      Where:
-      * policyId is a unique id used to identify the policy
-      * nonce is the nonce generated in step 1
-      * applicationData is application specific data which should be added to the presentation policy
-
-   3. Send the presentation policy to the user
+    1. Create a nounce to prevent users to reuse old presentation tokens
+    ```    
+        nonce = verificationHelper.generateNonce();
+    ```
+    2. Add nounce to presentation policy
+    ```
+        PresentationPolicyAlternatives ppa = verificationHelper.createPresentationPolicy(policyId, nonce, applicationData);
+    ```
+       Where:
+       * policyId is a unique id used to identify the policy
+       * nonce is the nonce generated in step 1
+       * applicationData is application specific data which should be added to the presentation policy
+    3. Send the presentation policy to the user
 
 3. Verify the presentation token against the presentation policy. This also verifies that the nounce in the presentation token matches the nounce in the presentation policy.
 
@@ -124,11 +119,11 @@ TODO
    ```
 
    Where:
-   * inspectorStoragePrefix 
-   * inspectorResourcePrefix
-   * systemParameterResource
-   * inspector_public_key_uids 
-   * inspection_cred_spec_resource_list
+   * inspectorStoragePrefix is a string containing the relative path prefix to identify locations where the inspector files are stored.
+   * inspectorResourcePrefix is a string containing the relative path prefix to identify locations where the inspector resources are stored.
+   * systemParameterResource is a string containing the relative path prefix to a file containing the system parameters.
+   * inspector_public_key_uids is an array of URIs to the inspector public keys.
+   * inspection_cred_spec_resource_list is an array of relative path strings to the inspectable credential specification files
 
 2. Inspect the inspectable attributes in the presentation token:
 
