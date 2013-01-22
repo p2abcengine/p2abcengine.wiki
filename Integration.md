@@ -5,13 +5,16 @@
 1. Generate IssuanceParameters with 'IssuerSetupTool' before starting service
 
 2. Initialize the IssuanceHelper
-  
-    IssuanceHelper.isInit()
+
+   ```  
+       IssuanceHelper.isInit()
+   ```
 
 3. Initialize IssuanceHelper
 
-    IssuanceHelper.initInstance(CryptoEngine.BRIDGED, issuerParamsPrefix, fileStoragePrefix,
-            SAP_CHILD, ....);
+   ```
+       IssuanceHelper.initInstance(CryptoEngine.BRIDGED, issuerParamsPrefix, fileStoragePrefix, SAP_CHILD, ....);
+   ```
 
    Where:
    * CryptoEngine.BRIDGED is identifyin the crypto engine to use [BRIDGED, UPROVE, IDEMIX]
@@ -20,7 +23,9 @@
 
 4. Start issuance with initialize issuance
 
-    IssuanceMessage im_with_policy = issuanceHelper.initIssuance(engine, specAndPolicyId, attributeValueMap);
+   ```
+       IssuanceMessage im_with_policy = issuanceHelper.initIssuance(engine, specAndPolicyId, attributeValueMap);
+   ```
 
    Where:
    * engine is a reference to the engine
@@ -30,9 +35,13 @@
 
 5. Run a sequence of issuance steps until done (checked on the user side by looking at the cd field of the IssuMsgOrCredDesc class. If the field is not null then we are done).
 
-   IssuanceMessageAndBoolean response = issuanceHelper.issueStep(engine, issuanceMessage);
-   - engine is a reference to the engine
-   - issuanceMessage is the message received from the user as reponce to either initIssuance or issueStep.
+   ```
+       IssuanceMessageAndBoolean response = issuanceHelper.issueStep(engine, issuanceMessage);
+   ```
+
+   Where:
+   * engine is a reference to the engine
+   * issuanceMessage is the message received from the user as reponce to either initIssuance or issueStep.
 
 
 
@@ -40,8 +49,10 @@
 
 1. Initialize the VerificationHelper
 
-   VerificationHelper.initInstance(CryptoEngine.BRIDGED, .issuer_params_resource_list,
-          cred_spec_resource_list, inspector_public_key_resource_list, fileStoragePrefix, presentationPoliciesResouces);
+   ```
+       VerificationHelper.initInstance(CryptoEngine.BRIDGED, .issuer_params_resource_list,
+           cred_spec_resource_list, inspector_public_key_resource_list, fileStoragePrefix, presentationPoliciesResouces);
+   ```
 
    Where:
    * issuer_params_resource_list is an array of relative path strings to the issuer parameters binary files 
@@ -53,12 +64,16 @@
 2. Present a presentation policy
 
    1. Create a nounce to prevent users to reuse old presentation tokens
-    
-      nonce = verificationHelper.generateNonce();
-    
+
+   ```    
+       nonce = verificationHelper.generateNonce();
+   ```
+
    2. Add nounce to presentation policy
 
-      PresentationPolicyAlternatives ppa = verificationHelper.createPresentationPolicy(policyId, nonce, applicationData);
+   ```
+       PresentationPolicyAlternatives ppa = verificationHelper.createPresentationPolicy(policyId, nonce, applicationData);
+   ```
 
       Where:
       * policyId is a unique id used to identify the policy
@@ -69,7 +84,9 @@
 
 3. Verify the presentation token against the presentation policy. This also verifies that the nounce in the presentation token matches the nounce in the presentation policy.
 
-   verificationHelper.verifyToken(presentationPolicyAlternatives, presentationToken);
+   ```
+       verificationHelper.verifyToken(presentationPolicyAlternatives, presentationToken);
+   ```
 
    Where:
    * presentationPolicyAlternatives is the presentation policy
@@ -94,7 +111,10 @@ TODO
 
 1. Initialize the InspectorHelper
 
-   inspectorHelper.initInstance(inspectorStoragePrefix, inspectorResourcePrefix, systemParameterResource, inspector_public_key_uids, inspection_cred_spec_resource_list);
+   ```
+      inspectorHelper.initInstance(inspectorStoragePrefix, inspectorResourcePrefix, systemParameterResource, 
+          inspector_public_key_uids, inspection_cred_spec_resource_list);
+   ```
 
    Where:
    * inspectorStoragePrefix 
@@ -105,13 +125,18 @@ TODO
 
 2. Inspect the inspectable attributes in the presentation token:
 
-   List<Attribute> atts = inspectorHelper.inspect(presentationToken.getValue());
+   ```
+       List<Attribute> atts = inspectorHelper.inspect(presentationToken.getValue());
+   ```
 
    Where:
    * presentationToken contains a reference to the presentation token
 
 3. Recover the value from its BigInteger representation:
     
-   ```for(Attribute a : atts) {
-      MyAttributeValue value = MyAttributeEncodingFactory.recoverValueFromBigInteger(a.getAttributeDescription().getEncoding(),  (BigInteger) a.getAttributeValue(), null);
-   }```
+   ```
+       for(Attribute a : atts) {
+           MyAttributeValue value = MyAttributeEncodingFactory.recoverValueFromBigInteger(
+               a.getAttributeDescription().getEncoding(), (BigInteger) a.getAttributeValue(), null);
+       }
+   ```
