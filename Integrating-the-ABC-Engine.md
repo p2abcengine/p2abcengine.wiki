@@ -1,8 +1,6 @@
 # Integrating the ABC-Engine
 The ABC-Engine (ABCE) provide integration points for user, issuer, verifer, inspector, and revocation authority. The integration is designed to be as simple as possible, but as any ABCE setup requires at least three entities (user, issuer, and verifier) attention must be paid to the details of the instructions.
 
-
-
 For each service we have created a helper class which encapsulates and assist in the most common setup of the entities.
 
 In the following we describe how to integrate each entity in an existing application. All the mentioned paths are relative to the current path of the application.
@@ -103,6 +101,8 @@ In the following we describe how to integrate each entity in an existing applica
 
 
 ##User
+
+TODO
 
 We suggest you use the user-service included in the project as a start, and then modify it when needed. It should allow you to test integration of the issuer, verifier, and revocation authority.
 
