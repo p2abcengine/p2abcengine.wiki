@@ -49,6 +49,8 @@ In the following we describe how to integrate each entity in an existing applica
    * ``issuanceMessage`` is the message received from the user as reponce to either initIssuance or issueStep.
 
 
+See also: ``integration-test-issuer``
+
 
 ##Verifier
 
@@ -94,14 +96,13 @@ In the following we describe how to integrate each entity in an existing applica
 
 4. Verify that all pseudonyms in the presentation token are know by the application, if needed.
 
+See also: ``integration-test-verifier``
 
 ##User
 
-TODO
-
 We suggest you use the user-service included in the project as a start, and then modify it when needed. It should allow you to test integration of the issuer, verifier, and revocation authority.
 
-See: ``service-user``
+See: ``integration-test-user``
 
 
 
@@ -160,6 +161,8 @@ See: ``service-user``
    Where:
    * ``in`` is a revocation message with a crypto element containing a ``RevocationMessageType`` of ``REQUEST_REVOCATION_HANDLE``
 
+See also: ``integration-test-revocation``
+
 ##Inspector
 
 1. Initialize the InspectorHelper
@@ -193,3 +196,5 @@ See: ``service-user``
                a.getAttributeDescription().getEncoding(), (BigInteger) a.getAttributeValue(), null);
        }
    ```
+
+See also: ``integration-test-inspector``
