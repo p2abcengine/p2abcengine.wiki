@@ -22,9 +22,9 @@ In the following we describe how to integrate each entity in an existing applica
    ```
 
    Where:
-   * CryptoEngine.BRIDGED is identifyin the crypto engine to use [BRIDGED, UPROVE, IDEMIX]
-   * issuerParamsPrefix and fileStoragePrefix are strings containing the relative path prefix to identify locations where the issuer parameters and generated files are stored. 
-   * SAP_CHILD is a SpecAndPolicy containing a uniques id, the relative paths to the credential specification, and the relative paths to the issuance policy
+   * ``CryptoEngine.BRIDGED`` is identifyin the crypto engine to use [BRIDGED, UPROVE, IDEMIX]
+   * ``issuerParamsPrefix`` and fileStoragePrefix are strings containing the relative path prefix to identify locations where the issuer parameters and generated files are stored. 
+   * ``SAP_CHILD`` is a ``SpecAndPolicy`` containing a uniques id, the relative paths to the credential specification, and the relative paths to the issuance policy
 
 4. Start issuance with initialize issuance
 
@@ -33,9 +33,9 @@ In the following we describe how to integrate each entity in an existing applica
    ```
 
    Where:
-   * engine is a reference to the engine
-   * specAndPolicyId is the unique id of the SpecAndPolicy object
-   * attributeValueMap contains a reference to a map of the attribute names and their value. This is issuer know attributes
+   * ``engine`` is a reference to the engine
+   * ``specAndPolicyId`` is the unique id of the ``SpecAndPolicy`` object
+   * ``attributeValueMap`` contains a reference to a map of the attribute names and their value. This is issuer know attributes
 
 
 5. Run a sequence of issuance steps until done (checked on the user side by looking at the cd field of the IssuMsgOrCredDesc class. If the field is not null then we are done).
@@ -45,8 +45,8 @@ In the following we describe how to integrate each entity in an existing applica
    ```
 
    Where:
-   * engine is a reference to the engine
-   * issuanceMessage is the message received from the user as reponce to either initIssuance or issueStep.
+   * ``engine`` is a reference to the engine
+   * ``issuanceMessage`` is the message received from the user as reponce to either initIssuance or issueStep.
 
 
 
@@ -60,11 +60,11 @@ In the following we describe how to integrate each entity in an existing applica
    ```
 
    Where:
-   * issuer_params_resource_list is an array of relative path strings to the issuer parameters binary files 
-   * cred_spec_resource_list is an array of relative path strings to the credential specification files
-   * inspector_public_key_resource_list is an array of relative path strings to the inspector public keys binary files
-   *  fileStoragePrefix is a string containing the relative path prefix to identify locations where the issuer parameters and generated files are stored. 
-   * presentationPoliciesResouces is an array of relative path strings to the presentation policies used by the verifier
+   * ``issuer_params_resource_list`` is an array of relative path strings to the issuer parameters binary files 
+   * ``cred_spec_resource_list`` is an array of relative path strings to the credential specification files
+   * ``inspector_public_key_resource_list`` is an array of relative path strings to the inspector public keys binary files
+   * ``fileStoragePrefix`` is a string containing the relative path prefix to identify locations where the issuer parameters and generated files are stored. 
+   * ``presentationPoliciesResouces`` is an array of relative path strings to the presentation policies used by the verifier
 
 2. Present a presentation policy
 
@@ -77,9 +77,9 @@ In the following we describe how to integrate each entity in an existing applica
         PresentationPolicyAlternatives ppa = verificationHelper.createPresentationPolicy(policyId, nonce, applicationData);
     ```
        Where:
-       * policyId is a unique id used to identify the policy
-       * nonce is the nonce generated in step 1
-       * applicationData is application specific data which should be added to the presentation policy
+       * ``policyId`` is a unique id used to identify the policy
+       * ``nonce`` is the nonce generated in step 1
+       * ``applicationData`` is application specific data which should be added to the presentation policy
     3. Send the presentation policy to the user
 
 3. Verify the presentation token against the presentation policy. This also verifies that the nounce in the presentation token matches the nounce in the presentation policy.
@@ -89,8 +89,8 @@ In the following we describe how to integrate each entity in an existing applica
    ```
 
    Where:
-   * presentationPolicyAlternatives is the presentation policy
-   * presentationToken is the presentation token recieved from the user
+   * ``presentationPolicyAlternatives`` is the presentation policy
+   * ``presentationToken`` is the presentation token recieved from the user
 
 4. Verify that all pseudonyms in the presentation token are know by the application, if needed.
 
@@ -101,7 +101,7 @@ TODO
 
 We suggest you use the user-service included in the project as a start, and then modify it when needed. It should allow you to test integration of the issuer, verifier, and revocation authority.
 
-See: service-user
+See: ``service-user``
 
 
 
@@ -116,12 +116,12 @@ See: service-user
    ```
 
    Where:
-   * revocationStoragePrefix is a string containing the relative path prefix to identify locations where the revocation authority files are stored.
-   * revocationResourcesPrefix is a string containing the relative path prefix to identify locations where the revocation authority resources are stored.
-   * systemParameterResource is a string containing the relative path prefix to a file containing the system parameters.
-   * issuerParamsResourceList is an array of relative path strings to the issuer parameters binary files.
-   * credSpecResourceList is an array of relative path strings to the revocable credential specification files
-   * revocationReferences is an array of RevocationReferences containing the revocation authority UID and the endpoints (URIs) for where to obtain revocation information, non-revocation evidence, and non revocation updates.
+   * ``revocationStoragePrefix`` is a string containing the relative path prefix to identify locations where the revocation authority files are stored.
+   * ``revocationResourcesPrefix`` is a string containing the relative path prefix to identify locations where the revocation authority resources are stored.
+   * ``systemParameterResource`` is a string containing the relative path prefix to a file containing the system parameters.
+   * ``issuerParamsResourceList`` is an array of relative path strings to the issuer parameters binary files.
+   * ``credSpecResourceList`` is an array of relative path strings to the revocable credential specification files
+   * ``revocationReferences`` is an array of RevocationReferences containing the revocation authority UID and the endpoints (URIs) for where to obtain revocation information, non-revocation evidence, and non revocation updates.
 
 2. Revoke attribute
 
@@ -130,8 +130,8 @@ See: service-user
    ```
 
    Where:
-   * revParUid is the revocation parameters UID
-   * atttributes is a list of revocation handle attributes
+   * ``revParUid`` is the revocation parameters UID
+   * ``atttributes`` is a list of revocation handle attributes
 
 3. Obtain revocation information
    
@@ -152,11 +152,11 @@ See: service-user
    ```
 
    Where:
-   * inspectorStoragePrefix is a string containing the relative path prefix to identify locations where the inspector files are stored.
-   * inspectorResourcePrefix is a string containing the relative path prefix to identify locations where the inspector resources are stored.
-   * systemParameterResource is a string containing the relative path prefix to a file containing the system parameters.
-   * inspector_public_key_uids is an array of URIs to the inspector public keys.
-   * inspection_cred_spec_resource_list is an array of relative path strings to the inspectable credential specification files
+   * ``inspectorStoragePrefix`` is a string containing the relative path prefix to identify locations where the inspector files are stored.
+   * ``inspectorResourcePrefix`` is a string containing the relative path prefix to identify locations where the inspector resources are stored.
+   * ``systemParameterResource`` is a string containing the relative path prefix to a file containing the system parameters.
+   * ``inspector_public_key_uids`` is an array of URIs to the inspector public keys.
+   * ``inspection_cred_spec_resource_list`` is an array of relative path strings to the inspectable credential specification files
 
 2. Inspect the inspectable attributes in the presentation token:
 
@@ -165,7 +165,7 @@ See: service-user
    ```
 
    Where:
-   * presentationToken contains a reference to the presentation token
+   * ``presentationToken`` contains a reference to the presentation token
 
 3. Recover the value from its BigInteger representation:
     
