@@ -17,7 +17,7 @@ In the following we describe how to integrate each entity in an existing applica
 
    Where:
    * ``CryptoEngine.BRIDGED`` is identifyin the crypto engine to use [BRIDGED, UPROVE, IDEMIX]
-   * ``issuerParamsPrefix`` and fileStoragePrefix are strings containing the relative path prefix to identify locations where the issuer parameters and generated files are stored. 
+   * ``issuerParamsPrefix`` and fileStoragePrefix are strings containing the relative path prefix to identify locations where the issuer parameters and generated files are stored
    * ``SAP_CHILD`` is a ``SpecAndPolicy`` containing a uniques id, the relative paths to the credential specification, and the relative paths to the issuance policy
 
 3. Start issuance with initialize issuance
@@ -27,7 +27,7 @@ In the following we describe how to integrate each entity in an existing applica
    ```
 
    Where:
-   * ``engine`` is a reference to the engine
+   * ``engine`` is a reference to the crypto engine
    * ``specAndPolicyId`` is the unique id of the ``SpecAndPolicy`` object
    * ``attributeValueMap`` contains a reference to a map of the attribute names and their value. This is issuer know attributes
 
@@ -39,7 +39,7 @@ In the following we describe how to integrate each entity in an existing applica
    ```
 
    Where:
-   * ``engine`` is a reference to the engine
+   * ``engine`` is a reference to the crypto engine
    * ``issuanceMessage`` is the message received from the user as reponce to either initIssuance or issueStep.
 
 
@@ -94,7 +94,20 @@ See also: ``integration-test-verifier``
 
 ##User
 
-We suggest you use the user-service included in the project as a start, and then modify it when needed. It should allow you to test integration of the issuer, verifier, and revocation authority.
+* Initialize the UserHelper
+
+   ```
+       UserHelper.initInstance(cryptoEngine, issuerParamsResourceList, fileStoragePrefix,
+           credSpecResourceList, inspectorPublicKeyResourceList);
+   ```
+
+   Where:
+   * ``cryptoEngine`` is a reference to the crypto engine
+   * ``issuerParamsResourceList`` is an array of relative path strings to the issuer parameters binary files 
+   * ``fileStoragePrefix`` is a string containing the relative path prefix to identify locations where the issuer parameters and generated files are stored
+   * ``credSpecResourceList`` is an array of relative path strings to the credential specification files
+   * ``inspectorPublicKeyResourceList`` is an array of relative path strings to the inspector public keys binary files
+
 
 See: ``integration-test-user``
 
@@ -111,12 +124,12 @@ See: ``integration-test-user``
    ```
 
    Where:
-   * ``revocationStoragePrefix`` is a string containing the relative path prefix to identify locations where the revocation authority files are stored.
-   * ``revocationResourcesPrefix`` is a string containing the relative path prefix to identify locations where the revocation authority resources are stored.
-   * ``systemParameterResource`` is a string containing the relative path prefix to a file containing the system parameters.
-   * ``issuerParamsResourceList`` is an array of relative path strings to the issuer parameters binary files.
+   * ``revocationStoragePrefix`` is a string containing the relative path prefix to identify locations where the revocation authority files are stored
+   * ``revocationResourcesPrefix`` is a string containing the relative path prefix to identify locations where the revocation authority resources are stored
+   * ``systemParameterResource`` is a string containing the relative path prefix to a file containing the system parameters
+   * ``issuerParamsResourceList`` is an array of relative path strings to the issuer parameters binary files
    * ``credSpecResourceList`` is an array of relative path strings to the revocable credential specification files
-   * ``revocationReferences`` is an array of RevocationReferences containing the revocation authority UID and the endpoints (URIs) for where to obtain revocation information, non-revocation evidence, and non revocation updates.
+   * ``revocationReferences`` is an array of RevocationReferences containing the revocation authority UID and the endpoints (URIs) for where to obtain revocation information, non-revocation evidence, and non revocation updates
 
 * Revoke attribute
 
@@ -167,10 +180,10 @@ See also: ``integration-test-revocation``
    ```
 
    Where:
-   * ``inspectorStoragePrefix`` is a string containing the relative path prefix to identify locations where the inspector files are stored.
-   * ``inspectorResourcePrefix`` is a string containing the relative path prefix to identify locations where the inspector resources are stored.
-   * ``systemParameterResource`` is a string containing the relative path prefix to a file containing the system parameters.
-   * ``inspector_public_key_uids`` is an array of URIs to the inspector public keys.
+   * ``inspectorStoragePrefix`` is a string containing the relative path prefix to identify locations where the inspector files are stored
+   * ``inspectorResourcePrefix`` is a string containing the relative path prefix to identify locations where the inspector resources are stored
+   * ``systemParameterResource`` is a string containing the relative path prefix to a file containing the system parameters
+   * ``inspector_public_key_uids`` is an array of URIs to the inspector public keys
    * ``inspection_cred_spec_resource_list`` is an array of relative path strings to the inspectable credential specification files
 
 2. Inspect the inspectable attributes in the presentation token:
