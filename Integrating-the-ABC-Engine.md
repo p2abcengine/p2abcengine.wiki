@@ -107,7 +107,40 @@ See: service-user
 
 ##Revocation Authority
 
-TODO
+1. Initialize the InspectorHelper
+
+   ```
+       RevocationHelper.initInstance(ProductionModule.CryptoEngine.BRIDGED, revocationStoragePrefix,
+           revocationResourcesPrefix, systemParametersResource, issuerParamsResourceList,
+           credSpecResourceList, revocationReferences);
+   ```
+
+   Where:
+   * revocationStoragePrefix is a string containing the relative path prefix to identify locations where the revocation authority files are stored.
+   * revocationResourcesPrefix is a string containing the relative path prefix to identify locations where the revocation authority resources are stored.
+   * systemParameterResource is a string containing the relative path prefix to a file containing the system parameters.
+   * issuerParamsResourceList is an array of relative path strings to the issuer parameters binary files.
+   * credSpecResourceList is an array of relative path strings to the revocable credential specification files
+   * revocationReferences is an array of RevocationReferences containing the revocation authority UID and the endpoints (URIs) for where to obtain revocation information, non-revocation evidence, and non revocation updates.
+
+2. Revoke attribute
+
+   ```
+       RevocationInformation ri = RevocationHelper.getInstance().engine.revoke(revParUid, attributes);
+   ```
+
+   Where:
+   * revParUid is the revocation parameters UID
+   * atttributes is a list of revocation handle attributes
+
+3. Obtain revocation information
+   
+   ```
+       RevocationHelper.getInstance().revocationProxyAuthority.processRevocationMessage(in);
+   ```
+
+   Where:
+   * ``in`` is a revocation message with a crypto element containing a ``RevocationMessageType`` of ``REQUEST_REVOCATION_INFORMATION``
 
 ##Inspector
 
