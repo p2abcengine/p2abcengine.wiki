@@ -140,7 +140,25 @@ See: ``service-user``
    ```
 
    Where:
-   * ``in`` is a revocation message with a crypto element containing a ``RevocationMessageType`` of ``REQUEST_REVOCATION_INFORMATION``
+   * ``in`` is a revocation message with a crypto element containing a ``RevocationMessageType`` of ``REQUEST_REVOCATION_INFORMATION`` or ``GET_CURRENT_REVOCATION_INFORMATION``
+
+4. Obtain non-revocation evidence
+   
+   ```
+       RevocationHelper.getInstance().revocationProxyAuthority.processRevocationMessage(in);
+   ```
+
+   Where:
+   * ``in`` is a revocation message with a crypto element containing a ``RevocationMessageType`` of ``UPDATE_REVOCATION_EVIDENCE``
+
+5. Request revocation handle
+   
+   ```
+       RevocationHelper.getInstance().revocationProxyAuthority.processRevocationMessage(in);
+   ```
+
+   Where:
+   * ``in`` is a revocation message with a crypto element containing a ``RevocationMessageType`` of ``REQUEST_REVOCATION_HANDLE``
 
 ##Inspector
 
