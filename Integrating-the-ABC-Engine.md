@@ -108,6 +108,20 @@ See also: ``integration-test-verifier``
    * ``credSpecResourceList`` is an array of relative path strings to the credential specification files
    * ``inspectorPublicKeyResourceList`` is an array of relative path strings to the inspector public keys binary files
 
+* The credential manager can be accessed through the ``userHelper.credentialManager`` field.
+
+* The crypto engine can be accessed through the ``userHelper.getEngine()`` method. Useful for creating presentation tokens:
+    ```
+        userHelper.getEngine().createPresentationToken(presentationPolicy);
+    ```
+  or for doing a issuance protocol step.
+    ```
+        userHelper.getEngine().issuanceProtocolStep(issuanceMessage, policySelector);
+    ```
+
+* Integration with the identity selection UI
+
+  TODO.
 
 See: ``integration-test-user``
 
