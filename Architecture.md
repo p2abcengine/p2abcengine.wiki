@@ -20,7 +20,7 @@ The IM routes the issuance message either to the CryptoEngine or to the PolicyCr
 **PolicyCredentialMatcher (PCM) – User.**
 The PCM prepares a list of choices of credentials, pseudonyms, and inspectors for the UI, based on the policies it receives from the upper layer. The PCM provides the CryptoEngine with the user's choice, so that the cryptographic proof generation can start.
 
-PolicyTokenMatcher (PTM) – Verifier.** The PTM is responsible for checking if a token received from the user **matches a given policy. If it does, it must forward the token or the issuance message to the CryptoEngine. The PTM is also responsible for checking the established pseudonyms and for storing all verified tokens.
+**PolicyTokenMatcher (PTM) – Verifier.** The PTM is responsible for checking if a token received from the user matches a given policy. If it does, it must forward the token or the issuance message to the CryptoEngine. The PTM is also responsible for checking the established pseudonyms and for storing all verified tokens.
 
 **Token Manager (TM) - Verifier, Issuer.**  The TM stores the issuance and presentation tokens that were accepted by the issuer and the verifier respectively. The issuer's token manager also stores a "history" of the issuances, which consists of the list of issuer-specified attributes (including the revocation handle) and the issuance token for all credentials that were issued.
 
