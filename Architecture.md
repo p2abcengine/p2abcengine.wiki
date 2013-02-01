@@ -4,16 +4,15 @@ Following the layered approach, it provides an application layer interface and s
 The implementation also contains an XML schema that specifies the data artifacts  created and exchanged during the issuance, presentation, revocation and inspection of pABCs. 
 Overview of the architecture.
 The architecture of p2abcengine is shown on Figures 1, 2 and 3.
-
+###Figure 1: presenting a token to a verifier
 [[https://raw.github.com/p2abcengine/p2abcengine/master/Documentation/Figures/ABCE_presentation.png]]
-#Figure 1, presenting a token to a verifier
 
+###Figure 2: getting a credential issued by an issuer
 [[https://raw.github.com/p2abcengine/p2abcengine/master/Documentation/Figures/ABCE_issuance.png]]
-#Figure 2, getting a credential issued by an issuer
 
 
+###Figure 3: asking an inspector to decrypt a hidden but inspectable attribute
 [[https://raw.github.com/p2abcengine/p2abcengine/master/Documentation/Figures/ABCE_inspector.png]]
-#Figure 3, asking an inspector to decrypt a hidden but inspectable attribute
 
 
 
