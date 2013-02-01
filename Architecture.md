@@ -5,8 +5,19 @@ The implementation also contains an XML schema that specifies the data artifacts
 Overview of the architecture.
 The architecture of p2abcengine is shown on Figures 1, 2 and 3.
 
+[[https://raw.github.com/p2abcengine/p2abcengine/master/Documentation/Figures/ABCE_presentation.png]]
+#Figure 1, presenting a token to a verifier
 
-Short description of the components:
+[[https://raw.github.com/p2abcengine/p2abcengine/master/Documentation/Figures/ABCE_issuance.png]]
+#Figure 2, getting a credential issued by an issuer
+
+
+[[https://raw.github.com/p2abcengine/p2abcengine/master/Documentation/Figures/ABCE_inspector.png]]
+#Figure 3, asking an inspector to decrypt a hidden but inspectable attribute
+
+
+
+##Short description of the components##
 ### Application layer
 **User Interface (UI) – User.**  The UI displays the possible choice of the pseudonyms and credentials to use for issuance/presentation, and shows a human-friendly description of the credentials and presentation token, namely, the information that will be revealed by presenting the token.
 
