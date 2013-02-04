@@ -121,7 +121,7 @@ See also: ``integration-test-verifier``
 
 * Integration with the identity selection UI
   
-   The following protocol is run when the ABCE requests the user to select an identity (a set of credentials and pseudonyms needed to satisfy a policy). 
+   The following protocol is run when the ABCE requests the user to select an identity (a set of credentials and pseudonyms needed to satisfy a policy):
    * Check and unlock smart card before Presentation/Issuance.
        1. Check if the last used card is still present and already unlocked:
        ```
