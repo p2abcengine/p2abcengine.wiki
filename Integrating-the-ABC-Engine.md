@@ -155,12 +155,12 @@ See also: ``integration-test-verifier``
              - other - other error
        ```
     * Presentation
-       1. Given a PresentationPolicyAlternatives XML document return descriptions of the matching presentation tokens the user can choose among.
+       1. Given a PresentationPolicyAlternatives XML document return descriptions of the matching presentation tokens the user can choose among
        ```
            Post: "/user/createPresentationToken/{SessionID}"
            Body: XML PresentationPolicyAlternatives
        ```
-       Http responce: 
+       Http Responce: 
        ```
            203: SelectPresentationTokenDescription as a JSON structure
            OTHER: Error
@@ -175,10 +175,36 @@ See also: ``integration-test-verifier``
                InspectorsList : [UID, UID, ...]
              }
        ```
-       HTTP Responce:
+       Http Responce:
        ```
            200: XML PresentationToken
            Other: Error
+       ```
+    * Issuance
+       1. Given a IssuanceMessage XML document return descriptions of the matching presentation tokens the user can choose among
+       ```        
+           POST : "/user/issuanceProtocolStep/{SessionID}"
+           BODY : XML IssuanceMessage
+       ```
+       Http Responce:
+       ``` 
+           203: SelectIssuanceTokenDescription as a JSON structure
+           OTHER: Error
+       ```
+       2. Select a presentation token to be used for the issuance
+       ```
+           POST: "/user/issuanceProtocolStepSelect/{SessionID}"
+           BODY: A JSON structure:
+             { TokenCandidateUID : <UID>, 
+               TokenIndex : <IX>
+               PseudonymsList : [UID, UID, ...],
+               InspectorsList : [UID, UID, ...]
+             }
+       ```
+       Http Responce:
+       ```
+           200: XML IssuanceMessage
+           OTHER: Error
        ```
 
 See: ``integration-test-user``
