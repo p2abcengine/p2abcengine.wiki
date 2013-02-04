@@ -144,7 +144,7 @@ See also: ``integration-test-verifier``
        3. Unlock smart card using pin code
        ```
            POST : "/user/unlockSmartcards/{SessionID}" 
-           Body : <PIN>
+           BODY : <PIN>
        ```
        Http Responce:
        ```
@@ -153,6 +153,32 @@ See also: ``integration-test-verifier``
              - 401 Wrong PIN
              - 403 Card as locked
              - other - other error
+       ```
+    * Presentation
+       1. Given a PresentationPolicyAlternatives XML document return descriptions of the matching presentation tokens the user can choose among.
+       ```
+           Post: "/user/createPresentationToken/{SessionID}"
+           Body: XML PresentationPolicyAlternatives
+       ```
+       Http responce: 
+       ```
+           203: SelectPresentationTokenDescription as a JSON structure
+           OTHER: Error
+       ```
+       2. Select a presentation token to be used for the verification 
+       ```
+           POST: "/user/createPresentationTokenIdentitySelection/{SessionID}"
+           BODY: A JSON structure:
+             { TokenCandidateUID : <UID>, 
+               TokenIndex : <IX>
+               PseudonymsList : [UID, UID, ...],
+               InspectorsList : [UID, UID, ...]
+             }
+       ```
+       HTTP Responce:
+       ```
+           200: XML PresentationToken
+           Other: Error
        ```
 
 See: ``integration-test-user``
