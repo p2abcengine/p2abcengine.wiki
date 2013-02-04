@@ -121,7 +121,82 @@ See also: ``integration-test-verifier``
 
 * Integration with the identity selection UI
 
-  TODO.
+    The following protocol is run when the ABCE requests the user to select an identity (a set of credentials and pseudonyms needed to satisfy a policy). 
+
+    1. Check and unlock smart card before Presentation/Issuance.
+        1. Check Smartcard (same card already unlocked):
+        ```
+            GET : "/user/checkSmartcard/{SessionID}"
+        ```
+            Http Response:
+        ```
+              OK = 204 (no content) 
+              ERROR = other
+        ```
+        2. Check Status
+        ```
+            GET : "/user/smartcardStatus"
+        ```
+            Http Response:
+        ```
+              OK = 200,204
+              ERROR = other
+        ```
+        3. Unlock
+        ```
+            POST : "/user/unlockSmartcards/{SessionID}" 
+            Body : <PIN>
+        ```
+            Http Responce:
+        ```
+              OK = 200,204
+              ERROR 
+                - 401 Wrong PIN
+                - 403 Card as locked
+                - other - other error
+        ```
+
+
+PRESENTATION
+1: Check 'canBeSatisfied' / Get Data for UI
+POST : "/user/createPresentationToken/{SessionID}"
+BODY : XML PresentationPolicyAlternatives
+
+RETURN : 
+203 : JSON : SelectPresentationTokenDescription
+other error
+
+2: Set selection 
+POST : "/user/createPresentationTokenIdentitySelection/{SessionID}"
+BODY : JSON : { TokenCandidateUID : <UID>, 
+    TokenIndex : <IX>
+    PseudonymsList : [UID, UID, ...],
+    InspectorsList : [UID, UID, ...]
+}
+RETURN
+200 : XML PresentationToken
+other error
+
+ISSUANCE
+
+1: Get Data for UI
+POST : "/user/issuanceProtocolStep/{SessionID}"
+BODY : XML IssuanceMessage
+
+RETURN : 
+203 : JSON : SelectIssuanceTokenDescription
+other error
+
+2: Set selection 
+POST : "/user/issuanceProtocolStepSelect/{SessionID}"
+BODY : JSON : { TokenCandidateUID : <UID>, 
+    TokenIndex : <IX>
+    PseudonymsList : [UID, UID, ...],
+    InspectorsList : [UID, UID, ...]
+}
+RETURN
+200 : XML IssuanceMessage
+other error
 
 See: ``integration-test-user``
 
