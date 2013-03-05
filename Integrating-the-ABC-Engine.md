@@ -7,9 +7,7 @@ In the following we describe how to integrate each entity in an existing applica
 
 ##Issuer
 
-1. Generate IssuanceParameters with 'IssuerSetupTool' before starting service
-
-2. Initialize IssuanceHelper
+1. Initialize IssuanceHelper
 
    ```
        IssuanceHelper.initInstance(CryptoEngine.BRIDGED, issuerParamsPrefix, fileStoragePrefix, SAP_CHILD, ....);
@@ -20,7 +18,7 @@ In the following we describe how to integrate each entity in an existing applica
    * ``issuerParamsPrefix`` and fileStoragePrefix are strings containing the relative path prefix to identify locations where the issuer parameters and generated files are stored
    * ``SAP_CHILD`` is a ``SpecAndPolicy`` containing a uniques id, the relative paths to the credential specification, and the relative paths to the issuance policy
 
-3. Start issuance with initialize issuance
+2. Start issuance with initialize issuance
 
    ```
        IssuanceMessage im_with_policy = issuanceHelper.initIssuance(engine, specAndPolicyId, attributeValueMap);
@@ -32,7 +30,7 @@ In the following we describe how to integrate each entity in an existing applica
    * ``attributeValueMap`` contains a reference to a map of the attribute names and their value. This is issuer know attributes
 
 
-4. Run a sequence of issuance steps until done (checked on the user side by looking at the cd field of the IssuMsgOrCredDesc class. If the field is not null then we are done).
+3. Run a sequence of issuance steps until done (checked on the user side by looking at the cd field of the IssuMsgOrCredDesc class. If the field is not null then we are done).
 
    ```
        IssuanceMessageAndBoolean response = issuanceHelper.issueStep(engine, issuanceMessage);
