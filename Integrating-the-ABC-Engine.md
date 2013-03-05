@@ -10,13 +10,13 @@ In the following we describe how to integrate each entity in an existing applica
 1. Initialize IssuanceHelper
 
    ```
-       IssuanceHelper.initInstance(CryptoEngine.BRIDGED, issuerParamsPrefix, fileStoragePrefix, SAP_CHILD, ....);
+       IssuanceHelper.initInstance(CryptoEngine.BRIDGED, issuerParamsPrefix, fileStoragePrefix, credSpecAndPolicy, ....);
    ```
 
    Where:
    * ``CryptoEngine.BRIDGED`` is identifyin the crypto engine to use [BRIDGED, UPROVE, IDEMIX]
    * ``issuerParamsPrefix`` and fileStoragePrefix are strings containing the relative path prefix to identify locations where the issuer parameters and generated files are stored
-   * ``SAP_CHILD`` is a ``SpecAndPolicy`` containing a uniques id, the relative paths to the credential specification, and the relative paths to the issuance policy
+   * ``credSpecAndPolicy`` is a ``SpecAndPolicy`` containing a uniques id, the relative paths to the credential specification, and the relative paths to the issuance policy
 
 2. Start issuance with initialize issuance
 
