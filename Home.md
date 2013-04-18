@@ -12,6 +12,7 @@ We have defined and unified the concepts and features of privacy-preserving attr
 
 This Privacy-Preserving Attribute-Based Credential Engine enables application developers to use Privacy-ABCs with all their features without having to consider the specifics of the underlying cryptographic algorithms—similar to as they do today for digital signatures, where they do not need to worry about the particulars of the RSA and DSA algorithms either.
 
+
 ## What this code provides ##
 
 We here provide a number of core components for authentication with privacy-preserving attribute-based credentials. These core components deal with the policy language that specifies the authentication requirements, a user interface that allows user to select 
@@ -42,5 +43,7 @@ For more details about the components and how to integrate them into an applicat
 
 ## Thanks ##
 
-This code was developed as part of the EU-funded [ABC4Trust](http://www.abc4trust.eu) and to a minor extend the [PrimeLife](http://www.primelife.eu) project.
-(need to add more here)
+The  [architecture](https://github.com/p2abcengine/p2abcengine/wiki/Architecture) and the specification of the p2abcengine have been done as part of the [ABC4Trust](https://www.abc4trust.eu) project.  
+
+The code available here is by [Alexandra Institute](http://www.alexandra.dk/), [Miracle](https://http://www.miracleas.dk), and IBM Research–Zurich](http://www.zurich.ibm.com) with support of the [ABC4Trust](https://www.abc4trust.eu), [FI-ware](https://www.fi-ware.eu),  [FutureID](https://www.futureid.eu),
+and [PrimeLife](http://www.primelife.eu) projects.
