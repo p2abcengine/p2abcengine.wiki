@@ -31,7 +31,8 @@ For more details about the components and how to integrate them into an applicat
 
 [Concepts and Features](wiki/Concepts-and-Features) | 
 [Architecture](wiki/Architecture) | 
-[Integration](wiki/Integrating the ABC-Engine) 
+[Integration](wiki/Integrating the ABC-Engine) |
+[Integration using web servies](wiki/Creating-an-ABC-system-using-web-services)
 
 
 ## Further Resources ##
