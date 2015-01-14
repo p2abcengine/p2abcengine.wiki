@@ -109,8 +109,7 @@ artifact. They are stored by calling
 HTTP PUT http://localhost:9200/user/storeInspectorPublicKey/[inspector public key uid]
 Content-Type: “text/xml”
 ```
-Where [inspector public key uid] is the URL-encoded inspector public key uid, eg. _http%3A%2F
-%2Fticketcompany%2Finspection_
+Where [inspector public key uid] is the URL-encoded inspector public key uid, eg. _http%3A%2F%2Fticketcompany%2Finspection_
 
 This will return a xml structure indicating if the operation was successful.
 ###Creating a software smartcard
@@ -120,8 +119,7 @@ you are using hardware smartcards. This is done by calling
 HTTP PUT http://localhost:9200/user/createSmartcard/[issuer parameters uid]
 Content-Type: “text/xml”
 ```
-Where [issuer parameters uid] is the URL-encoded issuer parameters uid, eg. _http%3A%2F
-%2Fticketcompany%2FMyFavoriteSoccerTeam%2Fissuance%3Aidemix_
+Where [issuer parameters uid] is the URL-encoded issuer parameters uid, eg. _http%3A%2F%2Fticketcompany%2FMyFavoriteSoccerTeam%2Fissuance%3Aidemix_
 
 This will return a xml structure indicating if the operation was successful.
 
