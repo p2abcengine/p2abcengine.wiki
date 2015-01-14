@@ -1,4 +1,4 @@
-As mentioned in <insert link to build user service>, a UI component is required to choose between
+As mentioned in [the User service guide](../../wiki/The-User-service), a UI component is required to choose between
 combinations of credentials when the user service is performing presentations. The identity service API
 uses the input/output of the user service and simply chooses the first combination of credentials. This
 service should therefore only be used for testing.
@@ -6,10 +6,8 @@ service should therefore only be used for testing.
 This guide will show how to compile and deploy the identity service using the generic web services
 defined in the ABC-Engine code base.
 
-To integrate the ABC-engine directly into an existing code base please look at:
-https://github.com/p2abcengine/p2abcengine/wiki/Integrating-the-ABC-Engine
-This page explain the details of setting up the different needed parts in order to integrate with an ABC-
-Engine.
+To integrate the ABC-engine directly into an existing code base please look at 
+[Integrating the ABC Engine](https://github.com/p2abcengine/p2abcengine/wiki/Integrating%20the%20ABC-Engine)
 
 Code for the generic web services can be found in _Code/core-abce/abce-services_. This directory also
 contains scripts for building and setting up the web services as well as a script for running an tutorial.
@@ -57,4 +55,4 @@ You will have to refer to your webserver documentation on how to deploy this “
 
 For the other guides to work, it is assumed that the service is deployed on port 9600 without any URL
 prefixes. If you have deployed it on another port and/url, you will have to modify some of the URLs in
-the <insert link to using user service>.
+the [using the services guide](../../wiki/Using-the-services).
