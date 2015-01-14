@@ -2,9 +2,9 @@ Creating an entire ABC system from scratch consist of obtaining and compiling th
 setting up the various services and defining various xml artifacts.
 
 In order to help people getting started, we have created a number of guides giving a
-quick introduction to the p2abcengine and documenting the steps necessary to deploy each service. The
-guides include some example xml artifacts and REST calls, which forms a working example of the
-capabilities of the p2abcengine. The example used throughout the guides have been compiled into a single tutorial, which can be executed automatically using shellscripts found in the _Code/core-abce/abce-services_ folder.
+quick introduction to the p2abcengine and documenting the steps necessary to deploy each of the various roles as a web service. The guides include some example xml artifacts and REST calls, which forms a working example of the capabilities of the p2abcengine. The example used throughout the guides have been compiled into a single tutorial, which can be executed automatically using shellscripts found in the _Code/core-abce/abce-services_ folder.
+
+If you wish to integrate the p2abcengine directly into Java code, refer to [this guide.](https://github.com/p2abcengine/p2abcengine/wiki/Integrating%20the%20ABC-Engine)
 
 The [overview](https://github.com/p2abcengine/p2abcengine/wiki/Overview) aims to give a give a quick overview of the various roles in an ABC system as well as explains the general workflow of setting them up. Furthermore it explains the example scenario of the football club.
 
