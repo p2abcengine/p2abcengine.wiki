@@ -4,23 +4,23 @@ setting up the various services and defining various xml artifacts.
 In order to help people getting started, we have created a number of guides giving a
 quick introduction to the p2abcengine and documenting the steps necessary to deploy each service. The
 guides include some example xml artifacts and REST calls, which forms a working example of the
-capabilities of the p2abcengine.
+capabilities of the p2abcengine. The example used throughout the guides have been compiled into a single tutorial, which can be executed automatically using shellscripts found in the _Code/core-abce/abce-services_ folder.
 
 The [overview](https://github.com/p2abcengine/p2abcengine/wiki/Overview) aims to give a give a quick overview of the various roles in an ABC system as well as explains the general workflow of setting them up. Furthermore it explains the example scenario of the football club.
 
-The <insert link, get and build abc engine> explains where the source code can be obtained and how to
+The [How-to build the ABCE guide](https://github.com/p2abcengine/p2abcengine/wiki/How-to-Build-the-ABC-Engine) explains where the source code can be obtained and how to
 compile it.
 
-The <build issuer> explains how to setup an issuer service.
+The [Issuer service guide](https://github.com/p2abcengine/p2abcengine/wiki/The-issuer-service) explains how to setup an issuer service.
 
-The <build revocation> explains how to setup a revocation authority service.
+The [Revocation service guide](https://github.com/p2abcengine/p2abcengine/wiki/The-Revocation-service) explains how to setup a revocation authority service.
 
-The <build inspector> explains how to setup an inspector service.
+The [Inspector service guide](https://github.com/p2abcengine/p2abcengine/wiki/The-Inspector-service) explains how to setup an inspector service.
 
-The <build verifier> explains how to setup a verifier service.
+The [Verifier service guide](https://github.com/p2abcengine/p2abcengine/wiki/The-Verification-service) explains how to setup a verifier service.
 
-The <build user> explains how to setup a user service.
+The [User service guide](https://github.com/p2abcengine/p2abcengine/wiki/The-User-service) explains how to setup a user service.
 
-The <build identity> explains how to setup an identity service.
+The [Identity service guide](https://github.com/p2abcengine/p2abcengine/wiki/The-Identity-service) explains how to setup an identity service.
 
-Finally the <using user service> explains how the user service communicates with the identity service.
+Finally the [using the services guide](https://github.com/p2abcengine/p2abcengine/wiki/Using-the-services) explains how the user service communicates with the identity service.
