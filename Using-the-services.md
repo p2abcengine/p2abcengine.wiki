@@ -8,9 +8,8 @@ To integrate the ABC-engine directly into an existing code base please look at
 Note all the provided shell scripts in the code based are based tested and used on Linux and Mac OS X.
 ###Using the user service during issuance
 Issuance consists of a number of rounds where messages are passed between the user and issuer
-services. As mentioned in <guide to user service>, the user service requires a component for choosing
-credential combinations. In the following we will use the identity service described here <link to
-identity service>
+services. As mentioned in [the User service guide](../../wiki/The-User-service), the user service requires a component for choosing
+credential combinations. In the following we will use the identity service described in [the Identity service guide](../../wiki/The-Identity-service).
 
 Issuance is started by the issuer producing an issuance message. This xml artifact is used as payload for
 a REST call to:
