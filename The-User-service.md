@@ -2,8 +2,8 @@ This guide will show how to setup an user service using the generic web services
 Engine code base. By the end of this guide, you should be able to deploy an web service based ABC-
 engine, accessible using REST calls.
 
-To integrate the ABC-engine directly into an existing code base please look at:
-https://github.com/p2abcengine/p2abcengine/wiki/Integrating-the-ABC-Engine
+To integrate the ABC-engine directly into an existing code base please look at 
+[Integrating the ABC Engine](https://github.com/p2abcengine/p2abcengine/wiki/Integrating%20the%20ABC-Engine)
 
 This page explain the details of setting up the different needed parts in order to integrate with an ABC-
 Engine.
