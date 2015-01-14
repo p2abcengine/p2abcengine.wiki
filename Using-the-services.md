@@ -2,8 +2,8 @@ This guide will show how to communicate with the user service using the generic 
 in the ABC-Engine code base. It is assumed that the user service is already running on port 9200. If you
 have followed the other guides, all necessary services should be running.
 
-To integrate the ABC-engine directly into an existing code base please look at:
-https://github.com/p2abcengine/p2abcengine/wiki/Integrating-the-ABC-Engine
+To integrate the ABC-engine directly into an existing code base please look at 
+[Integrating the ABC Engine](https://github.com/p2abcengine/p2abcengine/wiki/Integrating%20the%20ABC-Engine)
 
 Note all the provided shell scripts in the code based are based tested and used on Linux and Mac OS X.
 ###Using the user service during issuance
