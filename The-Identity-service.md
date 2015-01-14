@@ -1,4 +1,4 @@
-As mentioned in [the User service guide](../../wiki/The-User-service), a UI component is required to choose between
+As mentioned in [the User service guide](../wiki/The-User-service), a UI component is required to choose between
 combinations of credentials when the user service is performing presentations. The identity service API
 uses the input/output of the user service and simply chooses the first combination of credentials. This
 service should therefore only be used for testing.
@@ -55,4 +55,4 @@ You will have to refer to your webserver documentation on how to deploy this “
 
 For the other guides to work, it is assumed that the service is deployed on port 9600 without any URL
 prefixes. If you have deployed it on another port and/url, you will have to modify some of the URLs in
-the [using the services guide](../../wiki/Using-the-services).
+the [using the services guide](../wiki/Using-the-services).
