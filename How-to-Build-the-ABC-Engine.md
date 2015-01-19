@@ -50,7 +50,7 @@ The following components are required for building the project:
 
     Either download the code as zip file or check out the source code using the command:
     ```
-    git clone http://github.com/p2abcengine.git
+    git clone http://github.com/p2abcengine/p2abcengine.git
     ```
 
 ### Building
