@@ -6,7 +6,7 @@ quick introduction to the p2abcengine and documenting the steps necessary to dep
 
 If you wish to integrate the p2abcengine directly into Java code, refer to [this guide.](https://github.com/p2abcengine/p2abcengine/wiki/Integrating%20the%20ABC-Engine)
 
-The [overview](https://github.com/p2abcengine/p2abcengine/wiki/Overview) aims to give a give a quick overview of the various roles in an ABC system as well as explains the general workflow of setting them up. Furthermore it explains the example scenario of the football club.
+The [overview](https://github.com/p2abcengine/p2abcengine/wiki/Overview) aims to give a give a quick overview of the various roles in an ABC system as well as explains the general workflow of setting them up. Furthermore it explains the example scenario of a soccer club which wishes to issue ticket credentials.
 
 The [How-to build the ABCE guide](https://github.com/p2abcengine/p2abcengine/wiki/How-to-Build-the-ABC-Engine) explains where the source code can be obtained and how to
 compile it.
