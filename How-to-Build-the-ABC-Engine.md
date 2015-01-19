@@ -23,16 +23,27 @@ The following components are required for building the project:
 
 *   IBM Identity Mixer Version 3.0.36.
   
-    [Download](https://abc4trust.eu/idemix/) the binary (com.ibm.zurich.idmx.3-0-36.jar) and install it into your local maven repository:
+    [Download](https://abc4trust.eu/idemix/) the binary (com.ibm.zurich.idmx.3-0-36.jar) and install it into your local maven repository. Start by extracting the zip archive to some temporary folder, then run the following 3 commands:
     
+    In the _com\ibm\zurich\idmx\com.ibm.zurich.idmx.3_x_x\3.0.36_ folder:
     ```
     mvn install:install-file \
-       -DgroupId=com.ibm.zurich \
-       -DartifactId=idmx \
-       -Dpackaging=jar \
-       -Dversion=3-0-36 \
        -Dfile=com.ibm.zurich.idmx.3_x_x-3.0.36.jar \
-       -DgeneratePom=true
+       -DpomFile=com.ibm.zurich.idmx.3_x_x-3.0.36.pom
+    ```
+
+    In the _com\ibm\zurich\idmx\com.ibm.zurich.interfaces\3.0.36_ folder:
+    ```
+    mvn install:install-file \
+       -Dfile=com.ibm.zurich.idmx.interfaces-3.0.36.jar \
+       -DpomFile=com.ibm.zurich.idmx.interfaces-3.0.36.pom
+    ```
+
+    In the _com\ibm\zurich\idmx\pom\3.0.36_ folder:
+    ```
+    mvn install:install-file \
+       -Dfile=pom-3.0.36.pom \
+       -DpomFile=pom-3.0.36.pom
     ```
 
 *   The source code.
