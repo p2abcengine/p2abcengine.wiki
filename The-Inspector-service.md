@@ -31,14 +31,14 @@ _Code/core-abce/abce-services_
 
 Run
 ```
-mvn -P selfcontained-inspector-service install –DskipTests
+mvn -P selfcontained-inspection-service install
 ```
-This will produce a “war” file called _selfcontained-inspector-service.war_ inside
+This will produce a “war” file called _selfcontained-inspection-service.war_ inside
 _Code/core-abce/abce-services/target_
 
 Copy this ”war” file to some deployment directory, move to that directory and run
 ```
-java -jar selfcontained-inspector-service.war [port]
+java -jar selfcontained-inspection-service.war [port]
 ```
 Where [port] is the port number, on which you wish the service to run.
 
@@ -46,10 +46,10 @@ Where [port] is the port number, on which you wish the service to run.
 
 To build the web service without an embedded webserver, run
 ```
-mvn -P inspector-service install –DskipTests
+mvn -P inspection-service install
 ```
 
-This will produce a “war” file called _inspector-service.war_ inside
+This will produce a “war” file called _inspection-service.war_ inside
 _Code/core-abce/abce-services/target_
 
 You will have to refer to your webserver documentation on how to deploy this “war” file.
@@ -87,8 +87,7 @@ HTTP POST http://localhost:9400/inspector/setupInspectorPublicKey?
 keyLength=1024&cryptoMechanism=idemix&uid=[inspector uid]
 Content-type: “text/xml”
 ```
-Where [inspector uid] is the URL-encoded revocation autority uid, eg. _http%3A%2F
-%2Fticketcompany%2Finspection_. 
+Where [inspector uid] is the URL-encoded revocation autority uid, eg. _http%3A%2F%2Fticketcompany%2Finspection_. 
 
 Keylength can be adjusted according to the keylenght used in the
 system parameters. 
