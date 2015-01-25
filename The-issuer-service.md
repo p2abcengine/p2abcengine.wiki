@@ -168,8 +168,7 @@ the revocation authority and distributed as an xml artifact. They are stored in 
 HTTP PUT http://localhost:9100/issuer/storeRevocationAuthorityParameters/[revocation authority uid]
 Content-Type: “text/xml”
 ```
-Where [revocation authority uid] is the URL-encoded revocation autority uid, eg. _http%3A%2F
-%2Fticketcompany%2Frevocation_
+Where [revocation authority uid] is the URL-encoded revocation autority uid, eg. _http%3A%2F%2Fticketcompany%2Frevocation_
 
 This will return a xml structure indicating if the operation was successful.
 ### Done
