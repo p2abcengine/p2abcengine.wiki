@@ -29,7 +29,7 @@ _Code/core-abce/abce-services_
 
 Run
 ```
-mvn -P selfcontained-revocation-service install –DskipTests
+mvn -P selfcontained-revocation-service install
 ```
 This will produce a “war” file called _selfcontained-revocation-service.war_ inside
 _Code/core-abce/abce-services/target_
@@ -44,7 +44,7 @@ Where [port] if the port number, on which you wish the service to run.
 
 To build the web service without an embedded webserver, run
 ```
-mvn -P revocation-service install –DskipTests
+mvn -P revocation-service install
 ```
 This will produce a “war” file called _revocation-service.war_ inside
 _code/core-abce/abce-services/target_
@@ -66,27 +66,24 @@ Content-Type: “text/xml”
 This will return a xml structure indicating if the operation was successful.
 
 ### Setup Revocation Authority Parameters
-Now the revocation authority parameters can be generated. First an xml artifact describing how to
+Now the revocation authority parameters can be generated. First an xml artifact (a copy of the file can be found in _abce-services/tutorial-resources_) describing how to
 reach the revocation authority must be created. It has the following format (change _localhost:9500_ to
 the IP and port of the deployed service):
 ```
-<abc:RevocationReferences
-xmlns:abc="http://abc4trust.eu/wp2/abcschemav1.0"
-xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-xsi:schemaLocation="http://abc4trust.eu/wp2/abcschemav1.0
-../../../../../../../../abc4trust-xml/src/main/resources/xsd/schema.xsd">
-<abc:RevocationInfoReference ReferenceType="http">
-<abc:References>http://localhost:9500/revocation/updaterevocationinformation</abc:References
->
-</abc:RevocationInfoReference>
-<abc:NonRevocationEvidenceReference ReferenceType="http">
-<abc:References>http://localhost:9500/revocation/generatenonrevocationevidence</abc:Referenc
-es>
-</abc:NonRevocationEvidenceReference>
-<abc:NonRevocationEvidenceUpdateReference ReferenceType="http">
-<abc:References>http://localhost:9500/revocation/generatenonrevocationevidenceupdate</abc:Re
-ferences>
-</abc:NonRevocationEvidenceUpdateReference>
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<abc:RevocationReferences 
+   xmlns:abc="http://abc4trust.eu/wp2/abcschemav1.0"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+   xsi:schemaLocation="http://abc4trust.eu/wp2/abcschemav1.0 ../../../../../../../../abc4trust-xml/src/main/resources/xsd/schema.xsd">
+  <abc:RevocationInfoReference ReferenceType="http">
+    <abc:References>http://localhost:9500/revocation/updaterevocationinformation</abc:References>
+  </abc:RevocationInfoReference>
+  <abc:NonRevocationEvidenceReference ReferenceType="http">
+    <abc:References>http://localhost:9500/revocation/generatenonrevocationevidence</abc:References>
+  </abc:NonRevocationEvidenceReference>
+  <abc:NonRevocationEvidenceUpdateReference ReferenceType="http">
+    <abc:References>http://localhost:9500/revocation/generatenonrevocationevidenceupdate</abc:References>
+  </abc:NonRevocationEvidenceUpdateReference>
 </abc:RevocationReferences>
 ```
 Next make a HTTP POST call, using the newly created xml as payload.
@@ -123,7 +120,7 @@ HERE</abc:AttributeValue></abc:Attributes></abc:AttributeList>
 ```
 And using that xml artifact as payload for the REST call:
 ```
-HTTP PUT http://localhost:9500/revocation/revoke/[revocation authority uid]
+HTTP POST http://localhost:9500/revocation/revoke/[revocation authority uid]
 Content-Type: “text/xml”
 ```
 Where [revocation authority uid] is the URL-encoded revocation autority uid, eg. _http%3A%2F%2Fticketcompany%2Frevocation_
