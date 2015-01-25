@@ -30,7 +30,7 @@ _Code/core-abce/abce-services_
 
 Run
 ```
-mvn -P selfcontained-user-service install –DskipTests
+mvn -P selfcontained-user-service install
 ```
 This will produce a “war” file called _selfcontained-user-service.war_ inside
 _Code/core-abce/abce-services/target_
@@ -45,7 +45,7 @@ Where [port] if the port number, on which you wish the service to run.
 
 To build the web service without an embedded webserver, run
 ```
-mvn -P user-service install –DskipTests
+mvn -P user-service install
 ```
 This will produce a “war” file called _user-service.war_ inside
 _Code/core-abce/abce-services/target_
@@ -121,7 +121,7 @@ Content-Type: “text/xml”
 ```
 Where [issuer parameters uid] is the URL-encoded issuer parameters uid, eg. _http%3A%2F%2Fticketcompany%2FMyFavoriteSoccerTeam%2Fissuance%3Aidemix_
 
-This will return a xml structure indicating if the operation was successful.
+This will not return anything.
 
 ###Done
 The user service is now ready to be used for normal operation. It is important to note that the user
