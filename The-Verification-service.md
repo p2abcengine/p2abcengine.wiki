@@ -30,7 +30,7 @@ _Code/core-abce/abce-services_
 
 Run
 ```
-mvn -P selfcontained-verification-service install –DskipTests
+mvn -P selfcontained-verification-service install
 ```
 This will produce a “war” file called _selfcontained-verification-service.war_ inside
 _Code/core-abce/abce-services/target_
@@ -45,7 +45,7 @@ Where [port] if the port number, on which you wish the service to run.
 
 To build the web service without an embedded webserver, run
 ```
-mvn -P verification-service install –DskipTests
+mvn -P verification-service install
 ```
 This will produce a “war” file called _verification-service.war_ inside
 _Code/core-abce/abce-services/target_
@@ -84,8 +84,7 @@ HTTP PUT http://localhost:9300/verifier/storeRevocationAuthorityParameters/[revo
 uid]
 Content-Type: “text/xml”
 ```
-Where [revocation authority uid] is the URL-encoded revocation autority uid, eg. _http%3A%2F
-%2Fticketcompany%2Frevocation_
+Where [revocation authority uid] is the URL-encoded revocation autority uid, eg. _http%3A%2F%2Fticketcompany%2Frevocation_
 
 This will return a xml structure indicating if the operation was successful.
 
@@ -117,8 +116,9 @@ This will return a xml structure indicating if the operation was successful.
 
 ###Using the verifier – Generating presentation policies
 The verifier is now operational and ready to verify whether a presentation token satisfies a presentation
-policy. Presentation policies are generated from a template such as the following xml artifact:
+policy. Presentation policies are generated from a template such as the following xml artifact (the example can be found in _abce-services/tutorial-resources_):
 ```
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <abc:PresentationPolicyAlternatives
 xmlns:abc="http://abc4trust.eu/wp2/abcschemav1.0"Version="1.0"
 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -157,7 +157,7 @@ The presentation policy needs to be slightly modified, ie. a nonce needs to be i
 credential is revokable, a reference to the revocation information must be inserted. This can be done
 automatically by the verifier by using the xml artifact as payload for the REST call:
 ```
-HTTP GET http://localhost: 9300/verification/createPresentationPolicy
+HTTP GET http://localhost:9300/verification/createPresentationPolicy
 Content-Type: “text/xml”
 ```
 
@@ -168,6 +168,7 @@ To verify whether a presentation token is valid with regard to a presentation po
 containing both the presentation token and presentation policy must be constructed. It should look
 something like the following artifact:
 ```
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <abc:PresentationPolicyAlternativesAndPresentationToken
 xmlns:abc="http://abc4trust.eu/wp2/abcschemav1.0" Version="1.0">
 <abc:PresentationPolicyAlternatives>
@@ -184,7 +185,7 @@ TokenUID="abc4t://token/51hcavfba6oi8884" UsesSimpleProof="false">
 ```
 This new artifacts should then be used as payload for the REST call:
 ```
-HTTP POST http://localhost: 9300/verification/verification/verifyTokenAgainstPolicy/
+HTTP POST http://localhost:9300/verification/verification/verifyTokenAgainstPolicy/
 Content-Type: “text/xml”
 ```
 The method will return a xml structure contained a presentation token description if the
