@@ -10,7 +10,7 @@ To integrate the ABC-engine directly into an existing code base please look at
 [Integrating the ABC Engine](https://github.com/p2abcengine/p2abcengine/wiki/Integrating%20the%20ABC-Engine)
 
 Code for the generic web services can be found in _Code/core-abce/abce-services_. This directory also
-contains scripts for building and setting up the web services as well as a script for running an tutorial.
+contains the example xml as individual files, scripts for building and setting up the web services, as well as a script for running an tutorial using _Curl_.
 Note all the provided shell scripts in the code based are based tested and used on Linux and Mac OS X.
 
 Make sure that all core-abce sources are compiled with
