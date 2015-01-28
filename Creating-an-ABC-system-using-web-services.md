@@ -2,7 +2,9 @@ Creating an entire ABC system from scratch consist of obtaining and compiling th
 setting up the various services and defining various xml artifacts.
 
 In order to help people getting started, we have created a number of guides giving a
-quick introduction to the p2abcengine and documenting the steps necessary to deploy each of the various roles as a web service. The guides include some example xml artifacts and REST calls, which forms a working example of the capabilities of the p2abcengine. The example used throughout the guides have been compiled into a single tutorial, which can be executed automatically using shellscripts found in the _Code/core-abce/abce-services_ folder.
+quick introduction to the p2abcengine, the various roles in the system and documenting the steps necessary to deploy each of the roles as a web service. For each role we have described the various REST calls for the web service and also provided some example xml that can be used as input. 
+
+For convenience, the examples used in the guides have been combined to an automatic tutorial, which can be found in the _Code/core-abce/abce-services_ folder. The tutorial shows how to use _curl_ to invoke the web services using the supplied xml aritifacts.
 
 If you wish to integrate the p2abcengine directly into Java code, refer to [this guide.](https://github.com/p2abcengine/p2abcengine/wiki/Integrating%20the%20ABC-Engine)
 
