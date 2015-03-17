@@ -75,6 +75,6 @@ The following components are required for building the project:
 
 You can optionally use Maven to generate Eclipse project files (.project):
 
-```mvn eclise:eclipse```
+```mvn eclipse:eclipse```
 
 The projects are generated in the individual module folders and can be imported in Eclipse as existing projects.
